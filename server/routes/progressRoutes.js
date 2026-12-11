@@ -1,8 +1,6 @@
 const express = require("express");
-
 const StudentTopicProgress = require("../models/StudentTopicProgress");
 const Course = require("../models/Course");
-
 const router = express.Router();
 
 /*
