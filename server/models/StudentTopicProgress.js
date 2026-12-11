@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-
 const studentTopicProgressSchema = new mongoose.Schema(
   {
     studentId: {
@@ -48,7 +47,6 @@ const studentTopicProgressSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
-
 // One progress record per student per topic
 studentTopicProgressSchema.index(
   {
