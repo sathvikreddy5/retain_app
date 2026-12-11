@@ -57,7 +57,6 @@ function Quiz() {
 
       // Get logged-in student
       const student = JSON.parse(localStorage.getItem("student"));
-
       const response = await axios.post(
         `http://localhost:5000/api/quizzes/${quiz._id}/submit`,
         {
@@ -125,7 +124,6 @@ function Quiz() {
           >
             ← Back to Dashboard
           </button>
-
           <p className="text-sm font-medium text-indigo-600">
             RETAIN Assessment
           </p>
