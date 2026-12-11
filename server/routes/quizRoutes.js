@@ -1,5 +1,4 @@
 const express = require("express");
-
 const Quiz = require("../models/Quiz");
 const Course = require("../models/Course");
 const LearningEvent = require("../models/LearningEvent");
@@ -96,7 +95,6 @@ router.post("/:quizId/submit", async (req, res) => {
     });
 
     const total = quiz.questions.length;
-
     const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
 
     // Find course
@@ -150,11 +148,8 @@ router.post("/:quizId/submit", async (req, res) => {
 
     if (progress.lastReviewed) {
       const now = new Date();
-
       const lastReviewed = new Date(progress.lastReviewed);
-
       const difference = now.getTime() - lastReviewed.getTime();
-
       daysSinceRevision = Math.floor(difference / (1000 * 60 * 60 * 24));
     }
 
@@ -210,25 +205,15 @@ router.post("/:quizId/submit", async (req, res) => {
 
     res.json({
       message: "Quiz submitted successfully",
-
       score: correct,
-
       total,
-
       percentage,
-
       topicName: quiz.topicName,
-
       previousRetention,
-
       newRetention,
-
       retentionIncrease: newRetention - previousRetention,
-
       risk,
-
       revisionDays,
-
       nextRevision,
     });
   } catch (error) {
