@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-
 const learningEventSchema = new mongoose.Schema(
   {
     studentId: {
