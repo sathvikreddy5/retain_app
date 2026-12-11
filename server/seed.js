@@ -100,13 +100,9 @@ const courses = [
 const seedDatabase = async () => {
   try {
     await connectDB();
-
     await Course.deleteMany();
-
     await Course.insertMany(courses);
-
     console.log("Courses inserted successfully ✅");
-
     process.exit();
   } catch (error) {
     console.error(error);
