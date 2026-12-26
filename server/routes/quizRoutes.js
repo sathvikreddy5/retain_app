@@ -181,9 +181,6 @@ router.post("/:quizId/submit", async (req, res) => {
       hintsUsed: 0,
     });
 
-    /*
-      RETURN RESULT
-    */
 
     res.json({
       message: "Quiz submitted successfully",
