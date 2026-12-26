@@ -3,10 +3,6 @@ const StudentTopicProgress = require("../models/StudentTopicProgress");
 const Course = require("../models/Course");
 const router = express.Router();
 
-/*
-  GET STUDENT PROGRESS
-  GET /api/progress/:studentId
-*/
 
 router.get("/:studentId", async (req, res) => {
   try {
@@ -25,10 +21,6 @@ router.get("/:studentId", async (req, res) => {
   }
 });
 
-/*
-  GET STUDENT PROGRESS FOR A TOPIC
-  GET /api/progress/:studentId/:topicId
-*/
 
 router.get("/:studentId/:topicId", async (req, res) => {
   try {
