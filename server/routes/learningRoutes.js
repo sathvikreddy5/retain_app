@@ -1,13 +1,8 @@
 const express = require("express");
-
 const LearningEvent = require("../models/LearningEvent");
-
 const router = express.Router();
 
-/*
-  GET STUDENT LEARNING EVENTS
-  GET /api/learning-events/:studentId
-*/
+
 router.get("/:studentId", async (req, res) => {
   try {
     const events = await LearningEvent.find({
@@ -27,10 +22,7 @@ router.get("/:studentId", async (req, res) => {
   }
 });
 
-/*
-  CREATE LEARNING EVENT
-  POST /api/learning-events
-*/
+
 router.post("/", async (req, res) => {
   try {
     const {
