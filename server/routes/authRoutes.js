@@ -2,7 +2,6 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const Student = require("../models/Student");
-
 const router = express.Router();
 
 /*
@@ -68,9 +67,7 @@ router.post("/register", async (req, res) => {
 
     res.status(201).json({
       message: "Registration successful",
-
       token,
-
       student: {
         id: student._id,
         name: student.name,
