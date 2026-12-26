@@ -12,11 +12,6 @@ const {
 
 const router = express.Router();
 
-/*
-  GET QUIZ BY TOPIC
-  GET /api/quizzes/:topicId
-*/
-
 router.get("/:topicId", async (req, res) => {
   try {
     const quiz = await Quiz.findOne({
@@ -52,11 +47,6 @@ router.get("/:topicId", async (req, res) => {
     });
   }
 });
-
-/*
-  SUBMIT QUIZ
-  POST /api/quizzes/:quizId/submit
-*/
 
 router.post("/:quizId/submit", async (req, res) => {
   try {
@@ -115,19 +105,11 @@ router.post("/:quizId/submit", async (req, res) => {
       });
     }
 
-    /*
-      FIND STUDENT-SPECIFIC PROGRESS
-    */
 
     let progress = await StudentTopicProgress.findOne({
       studentId,
       topicId: quiz.topicId,
     });
-
-    /*
-      If first attempt,
-      create initial progress from course topic.
-    */
 
     if (!progress) {
       progress = await StudentTopicProgress.create({
