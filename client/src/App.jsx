@@ -10,11 +10,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Auth />} />
-
         <Route path="/" element={<Dashboard />} />
-
         <Route path="/quiz/:topicId" element={<Quiz />} />
-
         <Route path="/quiz-result" element={<QuizResult />} />
       </Routes>
     </BrowserRouter>
